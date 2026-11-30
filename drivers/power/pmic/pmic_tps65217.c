@@ -149,6 +149,17 @@ int power_tps65217_init(unsigned char bus)
 	if (rc)
 		return rc;
 	tps65217_dev = dev;
+
+#if IS_ENABLED(CONFIG_PMIC_TPS65217_DISABLE_USB_PATH)
+	/* Disable USB power path */
+	rc = tps65217_reg_write(TPS65217_PROT_LEVEL_NONE,
+							TPS65217_POWER_PATH,
+							TPS65217_PWR_PATH_OFF,
+							TPS65217_PWR_PATH_EN_USB_BITMASK);
+	if (rc)
+		return rc;
+#endif /* IS_ENABLED(CONFIG_PMIC_TPS65217_DISABLE_USB_PATH) */
+
 #endif
 	return 0;
 }

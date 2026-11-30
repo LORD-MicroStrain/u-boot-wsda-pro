@@ -474,6 +474,13 @@ config PMIC_TPS65217
 	  only, and you can enable the regulator/charger drivers separately if
 	  required.
 
+config PMIC_TPS65217_DISABLE_USB_PATH
+	bool "Disable the USB path in Texas Instruments TPS65217 PMIC"
+	depends on PMIC_TPS65217
+	help
+	  Some devices can't be powered just from USB.
+	  This option disables using USB power.
+
 config POWER_TPS65218
 	bool "Enable legacy driver for TPS65218 PMIC"
 
