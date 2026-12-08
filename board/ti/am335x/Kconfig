@@ -22,3 +22,21 @@ config NOR
 source "board/ti/common/Kconfig"
 
 endif
+
+if TARGET_WSDA
+
+config SYS_BOARD
+	default "am335x"
+
+config SYS_VENDOR
+	default "ti"
+
+config SYS_SOC
+	default "am33xx"
+
+config SYS_CONFIG_NAME
+	default "wsda"
+
+source "board/ti/common/Kconfig"
+
+endif
